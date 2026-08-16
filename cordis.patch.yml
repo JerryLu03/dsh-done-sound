@@ -1,0 +1,8 @@
+# dsh-done-sound bundle patch：把 host 入口注册为 web profile 的 bundle 层。
+# 注意：bundle patch 的 baseUrl 是 profile 目录（profiles/web），不是本包目录，
+# 因此 name 用相对 profile 的相对路径最稳定（与 dsh-image-bridge/dsh-smart-router 一致）。
+# client 半（lib/client.js）由 package.json 的 dsh.client + exports["./client"] 声明，
+# dsh-client-modules 自动以 /plugins/dsh-done-sound/client.js 提供。
+- insert:
+    - id: dsh-done-sound
+      name: dsh-done-sound

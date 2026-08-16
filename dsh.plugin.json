@@ -1,0 +1,14 @@
+{
+  "name": "dsh-done-sound",
+  "description": "DSH 回合完成提示音：agent 回答结束或执行结束时播放提示音",
+  "version": "0.1.0",
+  "entry": {
+    "name": "dsh-done-sound",
+    "inject": [
+      "sessionProjections"
+    ]
+  },
+  "client": {
+    "platform": "web"
+  }
+}

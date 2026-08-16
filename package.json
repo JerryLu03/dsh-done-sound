@@ -1,0 +1,66 @@
+{
+  "name": "dsh-done-sound",
+  "version": "0.1.0",
+  "description": "DSH 回合完成提示音插件：agent 回答结束或执行结束时播放提示音（Web Audio 合成，无外部文件），支持按结果分音色、音量与自定义音频。",
+  "type": "module",
+  "main": "./lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/client.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "cordis.patch.yml",
+    "dsh.plugin.json",
+    "README.md"
+  ],
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "sound",
+    "notification",
+    "audio",
+    "completion"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "zod": "^4.4.3"
+  },
+  "devDependencies": {
+    "@deepseek-ai/cordis": "link:D:/nvm/v24.9.0/node_modules/@deepseek-ai/dsh/node_modules/@deepseek-ai/cordis",
+    "@deepseek-ai/dsh-client-locale": "link:D:/nvm/v24.9.0/node_modules/@deepseek-ai/dsh/node_modules/@deepseek-ai/dsh-client-locale",
+    "@deepseek-ai/dsh-client-runtime": "link:D:/nvm/v24.9.0/node_modules/@deepseek-ai/dsh/node_modules/@deepseek-ai/dsh-client-runtime",
+    "@deepseek-ai/dsh-client-ui-settings": "link:D:/nvm/v24.9.0/node_modules/@deepseek-ai/dsh/node_modules/@deepseek-ai/dsh-client-ui-settings",
+    "@deepseek-ai/dsh-client-ui-slots": "link:D:/nvm/v24.9.0/node_modules/@deepseek-ai/dsh/node_modules/@deepseek-ai/dsh-client-ui-slots",
+    "@deepseek-ai/dsh-host-webserver": "link:D:/nvm/v24.9.0/node_modules/@deepseek-ai/dsh/node_modules/@deepseek-ai/dsh-host-webserver",
+    "@deepseek-ai/dsh-session": "link:D:/nvm/v24.9.0/node_modules/@deepseek-ai/dsh/node_modules/@deepseek-ai/dsh-session",
+    "@deepseek-ai/dsh-session-projection": "link:D:/nvm/v24.9.0/node_modules/@deepseek-ai/dsh/node_modules/@deepseek-ai/dsh-session-projection",
+    "@types/node": "^24.0.0",
+    "@types/react": "^18.2.0",
+    "@types/react-dom": "^18.2.0",
+    "esbuild": "^0.28.2",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "typescript": "^6.0.0"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-runtime",
+        "@deepseek-ai/dsh-client-ui-slots",
+        "@deepseek-ai/dsh-client-ui-settings",
+        "@deepseek-ai/dsh-client-locale"
+      ]
+    }
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test"
+  }
+}
